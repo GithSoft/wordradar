@@ -17,7 +17,8 @@ COPY --chown=nodejs:nodejs . .
 # Switch to non-root user
 USER nodejs
 
-# Expose port
+# Expose port (containers must bind all interfaces for host port forwarding)
+ENV HOST=0.0.0.0
 EXPOSE 4001
 
 # Health check

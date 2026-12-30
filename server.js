@@ -460,8 +460,9 @@ app.use((err, req, res, next) => {
 
 // Start server
 function start() {
-    app.listen(PORT, () => {
-        console.log(`🚀 Server running at http://localhost:${PORT}`);
+    const HOST = (process.env.HOST || '').trim() || '127.0.0.1';
+    app.listen(PORT, HOST, () => {
+        console.log(`🚀 Server running at http://${HOST}:${PORT}`);
         console.log(`📊 Upload files to analyze word frequency`);
     });
 }
